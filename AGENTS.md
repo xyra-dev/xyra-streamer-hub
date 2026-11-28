@@ -54,12 +54,13 @@ Menghitung SHA-256: `Get-FileHash <apk> -Algorithm SHA256`.
 - Embed: thumbnail `i.ytimg.com/vi/<id>/hqdefault.jpg` + tombol play; iframe
   `youtube-nocookie` baru dibuat setelah klik (ringan, tanpa cookie YouTube sebelum klik).
 
-## Fakta APK terakhir (v1.0.5)
+## Fakta APK terakhir (v1.0.6)
 
-- Package `com.xyra.streamerhub`, versionCode 6, minSdk 29 (Android 10+), arm64-v8a only.
-- Ukuran 30.316.007 B (30,3 MB); SHA-256
-  `BB63FE3217E1461EEBC1F69C1B6DAAA896F80076FDD09ACB8773751CA1A74A82`.
-- 1.0.0 non-minify (45,9 MB) · 1.0.1 minify pertama (29,6 MB) · 1.0.2 (29,6 MB) · 1.0.3 (30,2 MB) · 1.0.4 (30,3 MB) · 1.0.5 (30,3 MB, 29 Nov 2026).
+- Package `com.xyra.streamerhub`, versionCode 7, minSdk 29 (Android 10+), arm64-v8a only.
+- Ukuran 30.316.947 B (30,3 MB); SHA-256
+  `0541E6DF16550D0C6A8D149A286E92D9F6C83DEAD910BF36BD0A534CFED2B1B4`.
+- 1.0.0 non-minify (45,9 MB) · 1.0.1 minify pertama (29,6 MB) · 1.0.2 (29,6 MB) · 1.0.3 (30,2 MB) · 1.0.4 (30,3 MB) · 1.0.5 (30,3 MB) · 1.0.6 (30,3 MB, 29 Nov 2026).
+- `docs/data/games.json` (katalog game) dibuat otomatis oleh `tools/sync-catalog.mjs` — jangan diedit manual; hanya `id`, `name`, `developer`, `thumbnailUrl` (tanpa `description`).
 - APK **tidak pernah** disimpan di repo — selalu via GitHub Releases (repo publik → asset bisa diunduh).
 
 ## Awas
