@@ -1,19 +1,28 @@
 {
   "latest": {
-    "version": "1.0.5",
-    "versionCode": 6,
+    "version": "1.0.6",
+    "versionCode": 7,
     "date": "29 Nov 2026",
-    "file": "XyraStreamerHub-1.0.5.apk",
-    "size": 30316007,
+    "file": "XyraStreamerHub-1.0.6.apk",
+    "size": 30316947,
     "sizeText": "30,3 MB",
-    "sha256": "BB63FE3217E1461EEBC1F69C1B6DAAA896F80076FDD09ACB8773751CA1A74A82",
+    "sha256": "0541E6DF16550D0C6A8D149A286E92D9F6C83DEAD910BF36BD0A534CFED2B1B4",
     "minAndroid": "Android 10 (API 29)",
     "arch": "arm64-v8a",
     "notes": [
-      "Perbaikan layar My Access kosong: daftar game yang sudah di-approve kini tampil dengan benar"
+      "Layar My Access kini menampilkan thumbnail dan nama game yang sama dengan katalog Games",
+      "Katalog Games disederhanakan: menampilkan nama, creator, dan ikon game"
     ]
   },
   "history": [
+    {
+      "version": "1.0.5",
+      "versionCode": 6,
+      "date": "29 Nov 2026",
+      "notes": [
+        "Perbaikan layar My Access kosong: daftar game yang sudah di-approve kini tampil dengan benar"
+      ]
+    },
     {
       "version": "1.0.4",
       "versionCode": 5,
