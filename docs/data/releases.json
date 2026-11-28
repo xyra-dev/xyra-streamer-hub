@@ -1,21 +1,31 @@
 {
   "latest": {
-    "version": "1.0.3",
-    "versionCode": 4,
+    "version": "1.0.4",
+    "versionCode": 5,
     "date": "29 Nov 2026",
-    "file": "XyraStreamerHub-1.0.3.apk",
-    "size": 30221411,
-    "sizeText": "30,2 MB",
-    "sha256": "7190FF763D48B54E5A8B3BEE9F31819B830E7A323FE9B983F2C8ADF1102AF9A5",
+    "file": "XyraStreamerHub-1.0.4.apk",
+    "size": 30315939,
+    "sizeText": "30,3 MB",
+    "sha256": "A31FBC9BB6F63068CE68A7F22EBA6F4E4067EA3088B09D8BA706F6B3C5C835B0",
     "minAndroid": "Android 10 (API 29)",
     "arch": "arm64-v8a",
     "notes": [
-      "Dashboard landing page & Side menu (drawer)",
-      "Session History lokal permanen (Room DB) dengan rincian gift",
-      "Katalog publik game & layar My Access persetujuan game"
+      "Perbaikan bug side drawer (ModalNavigationDrawer, swipe, tombol Back)",
+      "Redesign Dashboard & header drawer dengan ikon Material Rounded",
+      "Fitur Check Update di side drawer"
     ]
   },
   "history": [
+    {
+      "version": "1.0.3",
+      "versionCode": 4,
+      "date": "29 Nov 2026",
+      "notes": [
+        "Dashboard landing page & Side menu (drawer)",
+        "Session History lokal permanen (Room DB) dengan rincian gift",
+        "Katalog publik game & layar My Access persetujuan game"
+      ]
+    },
     {
       "version": "1.0.2",
       "versionCode": 3,
