@@ -1,20 +1,30 @@
 {
   "latest": {
-    "version": "1.0.2",
-    "versionCode": 3,
-    "date": "25 Nov 2026",
-    "file": "XyraStreamerHub-1.0.2.apk",
-    "size": 29601311,
-    "sizeText": "29,6 MB",
-    "sha256": "CBB3D9030E736081DFE2882FFC5403485CEA36E2C2CD3348083D5904D363311C",
+    "version": "1.0.3",
+    "versionCode": 4,
+    "date": "29 Nov 2026",
+    "file": "XyraStreamerHub-1.0.3.apk",
+    "size": 30221411,
+    "sizeText": "30,2 MB",
+    "sha256": "7190FF763D48B54E5A8B3BEE9F31819B830E7A323FE9B983F2C8ADF1102AF9A5",
     "minAndroid": "Android 10 (API 29)",
     "arch": "arm64-v8a",
     "notes": [
-      "Perbaikan alur koneksi & kompatibilitas",
-      "Build minify — ukuran APK lebih kecil"
+      "Dashboard landing page & Side menu (drawer)",
+      "Session History lokal permanen (Room DB) dengan rincian gift",
+      "Katalog publik game & layar My Access persetujuan game"
     ]
   },
   "history": [
+    {
+      "version": "1.0.2",
+      "versionCode": 3,
+      "date": "25 Nov 2026",
+      "notes": [
+        "Perbaikan alur koneksi & kompatibilitas",
+        "Build minify — ukuran APK lebih kecil"
+      ]
+    },
     {
       "version": "1.0.1",
       "versionCode": 2,

@@ -1,8 +1,8 @@
 # Xyra Streamer Hub — Website (GitHub Pages)
 
 Catatan proyek website, dibuat 2026-11-26. Status: **LIVE** di https://xyra-dev.github.io/xyra-streamer-hub/ (rilis pertama).
-Proyek terkait: app Android `C:\Dev_Ex\Apps\Android\Xyra - Streamer Hub\PROGRESS.md` (v1.0.2).
-Situs lain: `C:\Dev_Ex\Projek\gift-db` (pola statis yang ditiru).
+Proyek terkait: app Android `C:\Dev_Ex\Projek\Xyra Streamer Hub\docs\PROGRESS.md` (v1.0.2).
+Situs lain: `C:\Dev_Ex\Projek\Xyra Streamer Hub\gift-db` (pola statis yang ditiru).
 
 ---
 
