@@ -1,16 +1,14 @@
 [
   {
     "id": "n9-miracle",
-    "name": "N9 Miracle",
-    "developer": "Xyra",
-    "description": "Roblox game with TikTok gift integration powered by Xyra Streamer Hub.",
+    "name": "N9 Miracle [NEW Obstacle]",
+    "developer": "FAMS MIRACLE",
     "thumbnailUrl": "https://xyra-dev.github.io/xyra-streamer-hub/assets/games/n9-miracle.png?v=d5041cc8"
   },
   {
     "id": "xyra-play6rnd",
-    "name": "Xyra Playground",
-    "developer": "Xyra",
-    "description": "Roblox game with TikTok gift integration powered by Xyra Streamer Hub.",
+    "name": "Xyra Studio [Playground Test]",
+    "developer": "GZtudio",
     "thumbnailUrl": "https://xyra-dev.github.io/xyra-streamer-hub/assets/games/xyra-play6rnd.png?v=ff98ce76"
   }
 ]
