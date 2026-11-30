@@ -21,6 +21,7 @@ Catatan untuk AI/agent berikutnya. Proyek induk app:
 - **Tanpa nama/link game Roblox** di konten situs; cukup "game" secara umum.
 - **Tidak ada link Discord** di situs (belum ada invite resmi); cukup sebut "Discord Xyra" teks.
 - Disclaimer footer wajib di semua halaman: proyek independen, bukan afiliasi TikTok/Roblox.
+- **Tanpa em dash** di teks situs (title, copy, footer, teks JSON yang tampil). Pakai koma, titik, titik dua, atau tanda kurung.
 
 ## Konvensi teknis (warisan pelajaran gift-db)
 
@@ -41,6 +42,7 @@ Catatan untuk AI/agent berikutnya. Proyek induk app:
 3. Update fallback statis (teks default untuk pengunjung tanpa JS):
    - `docs/download/index.html` — `#dl-*` + link `#dl-btn` + daftar versi lama.
    - `docs/changelog/index.html` — blok `#changelog-static`.
+   - `docs/index.html` — teks versi di `.hero-meta` (hero home, tidak diisi JS).
 4. Bump `?v=` di halaman yang HTML-nya berubah.
 5. Push, tunggu build (`gh api repos/xyra-dev/xyra-streamer-hub/pages/builds/latest --jq '{status,commit}'`).
 

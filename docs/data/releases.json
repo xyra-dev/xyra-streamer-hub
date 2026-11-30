@@ -49,7 +49,7 @@
       "date": "25 Nov 2026",
       "notes": [
         "Perbaikan alur koneksi & kompatibilitas",
-        "Build minify — ukuran APK lebih kecil"
+        "Build minify, ukuran APK lebih kecil"
       ]
     },
     {
@@ -57,7 +57,7 @@
       "versionCode": 2,
       "date": "25 Nov 2026",
       "notes": [
-        "Build minify pertama — ukuran turun dari 45,9 MB ke 29,6 MB"
+        "Build minify pertama, ukuran turun dari 45,9 MB ke 29,6 MB"
       ]
     },
     {
