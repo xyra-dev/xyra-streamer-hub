@@ -9,14 +9,17 @@ Catatan untuk AI/agent berikutnya. Proyek induk app:
 - Pages: branch `main`, folder `/docs` — URL `https://xyra-dev.github.io/xyra-streamer-hub/`.
 - Statis murni, tanpa build step, tanpa dependency npm. `.nojekyll` wajib ada di `docs/`.
 - Preview lokal: `python -m http.server 4321 --directory docs` (bind 127.0.0.1).
-- Verifikasi sebelum push: `node --check docs/assets/app.js`.
+- Verifikasi sebelum push: `node --check docs/assets/app.js` dan
+  `node --check docs/assets/reveal.js`.
 
 ## Keputusan desain (jangan dibalik tanpa alasan)
 
 - **Bahasa Indonesia**, label tombol app tetap Inggris (Start/Stop/Continue).
-- **Tema gelap aksen ungu** (Xyra Studio). Logo: `docs/assets/logo.png` (dari
-  `C:\Dev_Ex\Apps\xyra-logo.png`, tampil di atas tile putih — PNG aslinya background putih,
-  jangan dipaksa transparan karena garis X-nya putih).
+- **Tema gelap aksen ungu** (Xyra Studio). Logo yang dipakai halaman adalah turunan PNG di
+  `docs/assets/`: `logo-96.png` (header), `logo-192.png` (hero DPR 2), `logo-288.png` (hero DPR 3),
+  dipasang lewat `srcset`/`sizes`. Master `logo.png` (512 px, 140 KB, dari
+  `C:\Dev_Ex\Apps\xyra-logo.png`) **tidak lagi dirujuk halaman mana pun**. Logo tampil di atas
+  tile putih — PNG aslinya background putih, jangan dipaksa transparan karena garis X-nya putih.
 - **Tanpa screenshot app** — semua penjelasan lewat video (keputusan 26/11/2026).
 - **Tanpa nama/link game Roblox** di konten situs; cukup "game" secara umum.
 - **Tidak ada link Discord** di situs (belum ada invite resmi); cukup sebut "Discord Xyra" teks.
@@ -29,10 +32,44 @@ Catatan untuk AI/agent berikutnya. Proyek induk app:
 - Navigasi + footer **HTML statis** di tiap halaman — situs tetap jalan tanpa JS.
 - `docs/assets/app.js` = **classic script** (`defer`), tanpa `?.`/`??`/`replaceChildren`.
   Router via `document.body.dataset.page` (`download` | `changelog` | `cara-pakai`).
+- `docs/assets/reveal.js` = classic script yang sama aturannya; hanya dimuat di halaman yang
+  punya `.cards` atau `.steps` (home, cara-pakai, download).
 - Semua akses elemen di-guard; `fetch` pakai `cache:'no-store'`; setiap halaman ber-JS
-  punya inline watchdog 5 detik (`window.__xyraBoot`) + kotak `#boot-error`.
+  punya inline watchdog 5 detik (`window.__xyraBoot`) + kotak `#boot-error` ber-`role="status"`.
 - Aset diberi `?v=` — bump angkanya setiap kali file aset berubah (cache Pages ±10 menit).
+  Status saat ini: `style.css?v=7`, `app.js?v=5`, `reveal.js?v=1`, `logo-*.png?v=1`.
 - `<details>` untuk FAQ (tanpa JS).
+
+## Aset, performa, dan animasi
+
+- **Jangan rujuk `logo.png` di HTML.** Master 512 px itu 140 KB, dulu 82% berat halaman.
+  Pakai turunannya dengan `srcset` + `sizes`: header butuh maksimal 102 px (34 px CSS × DPR 3),
+  hero maksimal 288 px. Kalau logo sumber berubah, generate ulang ketiganya
+  (sharp, `lanczos3`, PNG `compressionLevel: 9`). Palet dan truecolor menghasilkan byte identik,
+  jadi cukup truecolor.
+- `alt=""` untuk logo header dan hero: nama merek sudah ada sebagai teks di sebelahnya.
+- Hasil terukur home 360×740 DPR 2, Slow 4G: payload 171.513 B → 44.878 B, LCP 688 → 652 ms.
+  Elemen LCP adalah `p.lead` (teks), bukan logo, jadi `fetchpriority` di logo tidak diperlukan.
+- **Animasi = CSS keyframes + IntersectionObserver, tanpa library.** GSAP ditolak:
+  core + ScrollTrigger ~42 KB brotli untuk kebutuhan yang bisa diselesaikan ~2,5 KB.
+  - `docs/assets/reveal.js` hanya menyembunyikan `.cards`/`.steps` yang benar-benar masih di
+    bawah viewport, lalu menambah `.is-in` dan membersihkan kelas setelah 1 detik.
+    Aman tanpa JS, tanpa `IntersectionObserver`, dan saat reduced-motion (tidak ada elemen
+    yang disembunyikan lewat CSS).
+  - Semua gerak berada di dalam `@media (prefers-reduced-motion: no-preference)`.
+    Jangan kembalikan pola lama `* { animation-duration: 0.01ms !important }`.
+  - Hover yang menggeser elemen dibungkus `@media (hover: hover) and (pointer: fine)`
+    supaya efek tidak nyangkut setelah tap di HP.
+  - `h1` dan `p.lead` sengaja tidak dianimasikan: `p.lead` adalah elemen LCP, memudarkannya
+    dari `opacity: 0` justru menunda paint.
+- Target sentuh minimal 44 px di `@media (pointer: coarse)` untuk `.main-nav a`,
+  `.footer-links a`, dan `.btn-copy-sha`.
+- `[hidden] { display: none !important; }` wajib ada. Tanpa itu `.btn { display: inline-flex }`
+  mengalahkan `hidden` bawaan browser, dan tombol yang seharusnya mati ikut tampil saat JS off.
+- `:root { color-scheme: dark }` plus `<meta name="theme-color" content="#050508" />` di semua halaman.
+- Header mobile: satu baris, teks merek disembunyikan secara visual lewat `.brand-name`
+  (tetap terbaca pembaca layar), nav digeser horizontal dengan mask fade parsial sebagai
+  petunjuk. Tinggi 61 px, sebelumnya 107 px karena bertumpuk dua baris.
 
 ## Alur rilis APK (urutan wajib)
 
@@ -65,8 +102,41 @@ Menghitung SHA-256: `Get-FileHash <apk> -Algorithm SHA256`.
 - `docs/data/games.json` (katalog game) dibuat otomatis oleh `tools/sync-catalog.mjs` — jangan diedit manual; hanya `id`, `name`, `developer`, `thumbnailUrl` (tanpa `description`).
 - APK **tidak pernah** disimpan di repo — selalu via GitHub Releases (repo publik → asset bisa diunduh).
 
+## Temuan terbuka (aksesibilitas)
+
+Sudah diperbaiki: `[hidden]`, `color-scheme`, target sentuh 44 px, header mobile 61 px,
+`role="status"` di `#boot-error`, `role="list"` di `.steps`/`.old-list`, `theme-color`,
+`scroll-padding-top` untuk header sticky, `border` transparan di nav supaya pill aktif
+tidak menggeser tetangganya.
+
+Belum dikerjakan, sengaja ditunda:
+
+- Skip link ke konten utama.
+- `changelog`: heading `h3` langsung setelah `h1` (lompat `h2`), karena `releaseHtml` di
+  `app.js` memakai `h3`. Perbaikan menyentuh `app.js`.
+- FAQ masih memakai penanda teks `+`/`−` di `::after`, belum ikon SVG.
+- `h1` bergradien belum punya fallback `forced-colors`.
+- Nav mobile masih perlu digeser untuk 3 item terakhir di 360 px (memang desainnya
+  horizontal scroll, bukan bug).
+
+## Cara mengukur
+
+Patokan audit mobile: viewport 360×740, DPR 2, UA Android, throttle Slow 4G
+(1,6 Mbps, 150 ms RTT), cache dimatikan, 5 sampel dengan satu warm-up lebih dulu.
+Run pertama di browser baru selalu lebih lambat, jadi jangan dipakai sebagai angka.
+
 ## Awas
 
 - Jangan commit `node_modules` atau file sampah; repo ini tidak punya package.json sama sekali.
 - Jangan menaruh token/secret apa pun di repo (token streamer bukan milik situs).
 - Jangan ubah `docs/assets/logo.png` jadi versi transparan — garis putih logo akan hilang.
+  Jangan juga menaruhnya lagi di HTML: pakai `logo-96/192/288.png`.
+
+
+## Modernisasi dengan Modern Web Guidance (opencode)
+
+- Skill `modern-web-guidance` terpasang lokal di `.agents/skills/` (plus `skills-lock.json`), keduanya di-exclude lewat `.git/info/exclude`. Jangan di-commit, repo ini publik.
+- **Baseline target proyek ini: Baseline Widely available.** Jangan pakai fitur Limited availability atau Newly available.
+- Modernisasi cukup di **HTML dan CSS**. Jangan ubah sintaks `docs/assets/app.js`: tetap classic script tanpa `?.`, `??`, `replaceChildren`.
+- Semua keputusan desain dan konvensi di atas tetap berlaku untuk hasil modernisasi (tanpa em dash, path relatif, nav + footer HTML statis, tanpa dependency atau build step, tanpa screenshot, disclaimer footer).
+- Alur kerja: audit dulu (tanpa ubah kode), lalu kerjakan satu per satu. Setiap perubahan: `node --check docs/assets/app.js`, preview lokal, bump `?v=` pada aset yang berubah.
