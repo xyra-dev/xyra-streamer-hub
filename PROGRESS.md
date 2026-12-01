@@ -1,7 +1,7 @@
 # Xyra Streamer Hub — Website (GitHub Pages)
 
 Catatan proyek website, dibuat 2026-11-26. Status: **LIVE** di https://xyra-dev.github.io/xyra-streamer-hub/ (rilis pertama).
-Proyek terkait: app Android `C:\Dev_Ex\Projek\Xyra Streamer Hub\docs\PROGRESS.md` (v1.0.2).
+Proyek terkait: app Android `C:\Dev_Ex\Projek\Xyra Streamer Hub\docs\PROGRESS.md` (v1.0.7).
 Situs lain: `C:\Dev_Ex\Projek\Xyra Streamer Hub\gift-db` (pola statis yang ditiru).
 
 ---
@@ -96,3 +96,4 @@ docs/
 - **2026-11-26** — Perencanaan In-Game Overlay (Fase 9 di Roblox `_ROADMAP`):
   - Dirancang konsep In-Game Stream Overlay di `ServerStorage.Gz_Streamer._ROADMAP` (v3920) mencakup Alert Box, Goal Bar, Top Gifter, dan toggle di panel Settings.
   - Mitigasi gambar: direncanakan fallback icon generic (koin/bintang) agar streamer tidak perlu upload ratusan gambar gift satu per satu.
+- **2026-12-01** — Rilis app v1.0.7 (versionCode 8): release GitHub `v1.0.7` diunggah lebih dulu (HTTP 200, SHA-256 unduhan cocok dengan build), baru `releases.json` + fallback statis (download, changelog, hero home) dan fakta APK di `AGENTS.md` diperbarui. Isi rilis: pesan error koneksi lebih jelas, kartu pengingat baterai, cek update otomatis di app. Karena app kini membaca `releases.json` sendiri saat dibuka, urutan rilis (APK dulu, JSON kemudian) jadi wajib.

@@ -1,20 +1,30 @@
 {
   "latest": {
-    "version": "1.0.6",
-    "versionCode": 7,
-    "date": "29 Nov 2026",
-    "file": "XyraStreamerHub-1.0.6.apk",
-    "size": 30316947,
+    "version": "1.0.7",
+    "versionCode": 8,
+    "date": "1 Des 2026",
+    "file": "XyraStreamerHub-1.0.7.apk",
+    "size": 30324347,
     "sizeText": "30,3 MB",
-    "sha256": "0541E6DF16550D0C6A8D149A286E92D9F6C83DEAD910BF36BD0A534CFED2B1B4",
+    "sha256": "095285FFBBB5400F7796F096B805DD811CD50B7FEB83F679D6A2E44D92A9A8E6",
     "minAndroid": "Android 10 (API 29)",
     "arch": "arm64-v8a",
     "notes": [
-      "Layar My Access kini menampilkan thumbnail dan nama game yang sama dengan katalog Games",
-      "Katalog Games disederhanakan: menampilkan nama, creator, dan ikon game"
+      "Pesan error koneksi lebih jelas: akun yang belum live tampil sebagai Not live, lengkap dengan langkah berikutnya",
+      "Pengingat baterai di layar Connection dengan tombol langsung ke setelan baterai (bisa disembunyikan)",
+      "Cek update otomatis saat app dibuka: titik penanda di menu dan item Update available di side drawer"
     ]
   },
   "history": [
+    {
+      "version": "1.0.6",
+      "versionCode": 7,
+      "date": "29 Nov 2026",
+      "notes": [
+        "Layar My Access kini menampilkan thumbnail dan nama game yang sama dengan katalog Games",
+        "Katalog Games disederhanakan: menampilkan nama, creator, dan ikon game"
+      ]
+    },
     {
       "version": "1.0.5",
       "versionCode": 6,

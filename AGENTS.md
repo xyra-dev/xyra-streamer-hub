@@ -85,6 +85,8 @@ Catatan untuk AI/agent berikutnya. Proyek induk app:
 
 Menghitung SHA-256: `Get-FileHash <apk> -Algorithm SHA256`.
 
+Sejak app 1.0.7, app membaca `latest` dari `releases.json` otomatis tiap dibuka dan menampilkan penanda "Update available". Jadi **jangan push `releases.json` sebelum APK di GitHub Release bisa diunduh** (cek `curl -sIL <url-apk>` = HTTP 200 dan SHA-256 unduhan cocok). Kalau terbalik, streamer melihat update tapi link downloadnya 404.
+
 ## Video
 
 - Sumber: `docs/data/video.json` — `youtubeId`, `url`, `channelUrl`, `title`, `chapters[]`
@@ -93,12 +95,12 @@ Menghitung SHA-256: `Get-FileHash <apk> -Algorithm SHA256`.
 - Embed: thumbnail `i.ytimg.com/vi/<id>/hqdefault.jpg` + tombol play; iframe
   `youtube-nocookie` baru dibuat setelah klik (ringan, tanpa cookie YouTube sebelum klik).
 
-## Fakta APK terakhir (v1.0.6)
+## Fakta APK terakhir (v1.0.7)
 
-- Package `com.xyra.streamerhub`, versionCode 7, minSdk 29 (Android 10+), arm64-v8a only.
-- Ukuran 30.316.947 B (30,3 MB); SHA-256
-  `0541E6DF16550D0C6A8D149A286E92D9F6C83DEAD910BF36BD0A534CFED2B1B4`.
-- 1.0.0 non-minify (45,9 MB) · 1.0.1 minify pertama (29,6 MB) · 1.0.2 (29,6 MB) · 1.0.3 (30,2 MB) · 1.0.4 (30,3 MB) · 1.0.5 (30,3 MB) · 1.0.6 (30,3 MB, 29 Nov 2026).
+- Package `com.xyra.streamerhub`, versionCode 8, minSdk 29 (Android 10+), arm64-v8a only.
+- Ukuran 30.324.347 B (30,3 MB); SHA-256
+  `095285FFBBB5400F7796F096B805DD811CD50B7FEB83F679D6A2E44D92A9A8E6`.
+- 1.0.0 non-minify (45,9 MB) · 1.0.1 minify pertama (29,6 MB) · 1.0.2 (29,6 MB) · 1.0.3 (30,2 MB) · 1.0.4 (30,3 MB) · 1.0.5 (30,3 MB) · 1.0.6 (30,3 MB, 29 Nov 2026) · 1.0.7 (30,3 MB, 1 Des 2026).
 - `docs/data/games.json` (katalog game) dibuat otomatis oleh `tools/sync-catalog.mjs` — jangan diedit manual; hanya `id`, `name`, `developer`, `thumbnailUrl` (tanpa `description`).
 - APK **tidak pernah** disimpan di repo — selalu via GitHub Releases (repo publik → asset bisa diunduh).
 
