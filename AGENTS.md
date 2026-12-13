@@ -37,7 +37,7 @@ Catatan untuk AI/agent berikutnya. Proyek induk app:
 - Semua akses elemen di-guard; `fetch` pakai `cache:'no-store'`; setiap halaman ber-JS
   punya inline watchdog 5 detik (`window.__xyraBoot`) + kotak `#boot-error` ber-`role="status"`.
 - Aset diberi `?v=` — bump angkanya setiap kali file aset berubah (cache Pages ±10 menit).
-  Status saat ini: `style.css?v=7`, `app.js?v=5`, `reveal.js?v=1`, `logo-*.png?v=1`.
+  Status saat ini: `style.css?v=12`, `app.js?v=5`, `reveal.js?v=1`, `logo-*.png?v=1`.
 - `<details>` untuk FAQ (tanpa JS).
 
 ## Aset, performa, dan animasi
@@ -67,9 +67,10 @@ Catatan untuk AI/agent berikutnya. Proyek induk app:
 - `[hidden] { display: none !important; }` wajib ada. Tanpa itu `.btn { display: inline-flex }`
   mengalahkan `hidden` bawaan browser, dan tombol yang seharusnya mati ikut tampil saat JS off.
 - `:root { color-scheme: dark }` plus `<meta name="theme-color" content="#050508" />` di semua halaman.
-- Header mobile: satu baris, teks merek disembunyikan secara visual lewat `.brand-name`
-  (tetap terbaca pembaca layar), nav digeser horizontal dengan mask fade parsial sebagai
-  petunjuk. Tinggi 61 px, sebelumnya 107 px karena bertumpuk dua baris.
+- Header sempit: satu baris. Di ≤ 600px teks merek disembunyikan secara visual lewat `.brand-name`
+  (tetap terbaca pembaca layar), di ≤ 980px menu dibuka lewat tombol ☰ (checkbox `#nav-toggle`, tanpa JS; 7 menu baru muat sebaris di atas 980px).
+  Sebelumnya nav digeser horizontal, dan streamer bingung karena menu ujung tidak kelihatan
+  (13/12/2026). Tombol ini HTML statis di tiap halaman ber-nav, jadi samakan kalau menambah halaman.
 
 ## Alur rilis APK (urutan wajib)
 
@@ -118,8 +119,6 @@ Belum dikerjakan, sengaja ditunda:
   `app.js` memakai `h3`. Perbaikan menyentuh `app.js`.
 - FAQ masih memakai penanda teks `+`/`−` di `::after`, belum ikon SVG.
 - `h1` bergradien belum punya fallback `forced-colors`.
-- Nav mobile masih perlu digeser untuk 3 item terakhir di 360 px (memang desainnya
-  horizontal scroll, bukan bug).
 
 ## Cara mengukur
 
