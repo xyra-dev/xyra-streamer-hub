@@ -670,61 +670,13 @@ h3 { font-size: 1.1rem; }
 
 .spec dd { margin: 0; font-weight: 700; font-size: 0.98rem; color: var(--text); overflow-wrap: anywhere; }
 
-.sha-box {
-  background: #08080c;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 14px 16px;
-  margin: 20px 0 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.sha-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.sha-head .label {
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-.btn-copy-sha {
-  background: rgba(139, 92, 246, 0.15);
-  border: 1px solid rgba(139, 92, 246, 0.3);
-  color: var(--accent-2);
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s, translate 0.15s;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn-copy-sha:hover {
-    background: var(--accent);
-    color: #fff;
-    border-color: transparent;
-  }
-}
-
-.sha-box code {
-  display: block;
+.spec dd.mono {
   font-family: Consolas, "Cascadia Mono", monospace;
   font-size: 0.82rem;
+  font-weight: 400;
   color: var(--accent-2);
-  word-break: break-all;
   line-height: 1.6;
+  word-break: break-all;
 }
 
 /* ---------- FAQ ---------- */
@@ -821,33 +773,6 @@ h3 { font-size: 1.1rem; }
   font-size: 0.92rem;
 }
 
-/* ---------- toast ---------- */
-
-.toast-pill {
-  position: fixed;
-  left: 50%;
-  bottom: 28px;
-  transform: translate(-50%, 14px);
-  padding: 12px 22px;
-  border-radius: 999px;
-  background: #ede9f7;
-  color: #0b0812;
-  font-size: 0.88rem;
-  font-weight: 700;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s, transform 0.2s;
-  max-width: min(90vw, 420px);
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px var(--glow);
-  z-index: 100;
-}
-
-.toast-pill.is-visible {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
 /* ---------- footer ---------- */
 
 .site-footer {
@@ -927,8 +852,7 @@ h3 { font-size: 1.1rem; }
 @media (pointer: coarse) {
   .brand,
   .main-nav a,
-  .footer-links a,
-  .btn-copy-sha {
+  .footer-links a {
     display: inline-flex;
     align-items: center;
     min-block-size: 44px;
@@ -948,8 +872,6 @@ h3 { font-size: 1.1rem; }
   color: var(--text);
   background: rgba(139, 92, 246, 0.18);
 }
-
-.btn-copy-sha:active { translate: 0 1px; }
 
 /* ---------- menu layar sempit: tombol garis tiga, tanpa JS ---------- */
 .nav-toggle, .nav-burger { display: none; }
@@ -1044,8 +966,7 @@ h3 { font-size: 1.1rem; }
   .btn-primary:hover,
   .btn-ghost:hover { transform: none; }
 
-  .btn:active,
-  .btn-copy-sha:active { translate: none; }
+  .btn:active { translate: none; }
 }
 
 
@@ -1067,9 +988,13 @@ h3 { font-size: 1.1rem; }
 .download-card { background: none; border: 0; box-shadow: none; padding: 0; max-width: 720px; }
 .specs { grid-template-columns: 1fr; gap: 0; margin: 20px 0; }
 .spec, .spec:hover { display: flex; justify-content: space-between; gap: 16px; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 10px 0; }
-.spec dt, .sha-head .label { text-transform: none; letter-spacing: 0; font-size: 0.92rem; font-weight: 400; }
+.spec dt { text-transform: none; letter-spacing: 0; font-size: 0.92rem; font-weight: 400; }
 .spec dt { margin: 0; }
-.sha-box { background: none; border: 0; border-radius: 0; padding: 0; }
+.spec dd { text-align: right; }
+@media (max-width: 600px) {
+  .spec-hash { flex-direction: column; gap: 4px; }
+  .spec-hash dd { text-align: left; }
+}
 .faq { border: 0; border-radius: 0; box-shadow: none; max-width: 720px; border-top: 1px solid var(--line); }
 .faq details, .faq details[open], .faq details:last-child { background: none; border-bottom: 1px solid var(--line); }
 .faq summary { padding: 16px 0; }

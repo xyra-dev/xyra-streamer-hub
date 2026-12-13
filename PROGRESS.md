@@ -120,3 +120,11 @@ Belum di-commit/push saat ditulis. Keputusan pemilik:
 - `app.js`: `initChangelog` dihapus, `releaseHtml` jadi pembuat `<details>`. Versi aset: `style.css?v=14`, `app.js?v=6`.
 - CSS mati dibuang: `.old-list`, `.release*`, `.tag-latest`, `.older`.
 - Push gift-db bareng atau sebelum website supaya link Changelog di sana tidak 404.
+
+
+## Catatan 2026-12-13 (hash SHA-256 jadi baris biasa)
+
+Belum di-commit/push saat ditulis. Keputusan pemilik: hash SHA-256 di Download tampil sebagai baris spesifikasi biasa (`.spec-hash`), tanpa tombol salin dan tanpa toast.
+- `download/index.html`: kotak SHA diganti baris `spec spec-hash`.
+- `app.js`: `showToast`, `copyToClipboard`, `fallbackCopy`, dan handler tombol salin dihapus.
+- `style.css`: sisa `.btn-copy-sha` dibuang. Versi aset: `style.css?v=15`, `app.js?v=7` (semua halaman).
