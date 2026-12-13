@@ -1112,3 +1112,32 @@ h3 { font-size: 1.1rem; }
   .btn:active,
   .btn-copy-sha:active { translate: none; }
 }
+
+
+/* ---------- langkah di home: daftar polos ---------- */
+.flow { list-style: none; margin: 18px 0 0; padding: 0; max-width: 620px; counter-reset: flow; }
+.flow li { counter-increment: flow; position: relative; padding: 0 0 20px 32px; color: var(--muted); }
+.flow li::before { content: counter(flow) "."; position: absolute; left: 0; top: 0; color: var(--accent-2); font-weight: 700; }
+.flow li > b { display: block; color: var(--text); }
+.flow span b { color: var(--text); }
+
+/* ---------- halaman dalam: polos, tanpa kartu dan glow ---------- */
+.page-head { padding: 32px 0 0; }
+.page-head h1 { font-size: 1.9rem; margin-bottom: 6px; }
+.page-head p { font-size: 1rem; }
+.page-head + .section-tight { padding-top: 20px; }
+.flow + .flow-more { margin-top: 4px; }
+.video-shell { box-shadow: none; border-color: var(--line); }
+.video-empty .big { display: none; }
+.download-card { background: none; border: 0; box-shadow: none; padding: 0; max-width: 720px; }
+.specs { grid-template-columns: 1fr; gap: 0; margin: 20px 0; }
+.spec, .spec:hover { display: flex; justify-content: space-between; gap: 16px; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 10px 0; }
+.spec dt, .sha-head .label { text-transform: none; letter-spacing: 0; font-size: 0.92rem; font-weight: 400; }
+.spec dt { margin: 0; }
+.sha-box { background: none; border: 0; border-radius: 0; padding: 0; }
+.older summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+.faq { border: 0; border-radius: 0; box-shadow: none; max-width: 720px; border-top: 1px solid var(--line); }
+.faq details, .faq details[open], .faq details:last-child { background: none; border-bottom: 1px solid var(--line); }
+.faq summary { padding: 16px 0; }
+.faq .answer { padding: 0 0 18px; }
+.release, .release:hover, .release.is-latest { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 20px 0; margin: 0; max-width: 720px; }

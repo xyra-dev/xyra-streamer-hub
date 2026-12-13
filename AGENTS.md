@@ -37,7 +37,7 @@ Catatan untuk AI/agent berikutnya. Proyek induk app:
 - Semua akses elemen di-guard; `fetch` pakai `cache:'no-store'`; setiap halaman ber-JS
   punya inline watchdog 5 detik (`window.__xyraBoot`) + kotak `#boot-error` ber-`role="status"`.
 - Aset diberi `?v=` — bump angkanya setiap kali file aset berubah (cache Pages ±10 menit).
-  Status saat ini: `style.css?v=12`, `app.js?v=5`, `reveal.js?v=1`, `logo-*.png?v=1`.
+  Status saat ini: `style.css?v=13`, `app.js?v=5`, `reveal.js?v=1`, `logo-*.png?v=1`.
 - `<details>` untuk FAQ (tanpa JS).
 
 ## Aset, performa, dan animasi
