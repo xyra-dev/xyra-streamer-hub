@@ -727,71 +727,6 @@ h3 { font-size: 1.1rem; }
   line-height: 1.6;
 }
 
-.old-list { list-style: none; margin: 14px 0 0; padding: 0; }
-
-.old-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-  font-size: 0.93rem;
-}
-
-.old-list .ver { font-weight: 700; color: var(--text); }
-
-.old-list .date { color: var(--muted); }
-
-/* ---------- changelog ---------- */
-
-.release {
-  background: #000000;
-  border: 1px solid rgba(139, 92, 246, 0.2);
-  border-radius: var(--radius);
-  padding: 24px;
-  margin-bottom: 18px;
-  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-}
-
-.release:hover {
-  background: #08080c;
-  border-color: rgba(139, 92, 246, 0.35);
-}
-
-.release.is-latest {
-  border-color: var(--accent);
-  box-shadow: 0 0 28px rgba(139, 92, 246, 0.22);
-}
-
-.release-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-
-.release-head h3 { margin: 0; font-size: 1.2rem; }
-
-.release-date { color: var(--muted); font-size: 0.88rem; }
-
-.release ul { margin: 0; padding-left: 20px; color: var(--muted); }
-
-.release ul li { margin: 6px 0; line-height: 1.55; }
-
-.tag-latest {
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: rgba(139, 92, 246, 0.2);
-  border: 1px solid rgba(139, 92, 246, 0.4);
-  color: var(--accent-2);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 /* ---------- FAQ ---------- */
 
 .faq {
@@ -1135,9 +1070,9 @@ h3 { font-size: 1.1rem; }
 .spec dt, .sha-head .label { text-transform: none; letter-spacing: 0; font-size: 0.92rem; font-weight: 400; }
 .spec dt { margin: 0; }
 .sha-box { background: none; border: 0; border-radius: 0; padding: 0; }
-.older summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
 .faq { border: 0; border-radius: 0; box-shadow: none; max-width: 720px; border-top: 1px solid var(--line); }
 .faq details, .faq details[open], .faq details:last-child { background: none; border-bottom: 1px solid var(--line); }
 .faq summary { padding: 16px 0; }
 .faq .answer { padding: 0 0 18px; }
-.release, .release:hover, .release.is-latest { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 20px 0; margin: 0; max-width: 720px; }
+.faq .answer ul { margin: 0; padding-left: 20px; }
+.faq .answer li { margin: 4px 0; }

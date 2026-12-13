@@ -1,7 +1,6 @@
 /* Xyra Streamer Hub — enhancement JS (classic script, tanpa sintaks modern).
    Navigasi & konten inti tetap HTML statis; JS ini hanya:
-   - download  : isi kartu versi dari data/releases.json
-   - changelog : render daftar versi dari data/releases.json
+   - download  : isi kartu versi + riwayat versi dari data/releases.json
    - cara-pakai: render video dari data/video.json
    Semua akses elemen di-guard; halaman tetap berguna tanpa JS. */
 
@@ -104,7 +103,7 @@
 
   function initDownload() {
     var btn = el('dl-btn');
-    var oldList = el('dl-old');
+    var releaseList = el('release-list');
     var copyShaBtn = el('copy-sha-btn');
     var shaCode = el('dl-sha');
 
@@ -128,17 +127,13 @@
           setText(el('dl-arch'), latest.arch || '');
           setText(el('dl-sha'), latest.sha256 || '');
           if (btn && latest.file) btn.href = downloadUrl(latest.file);
-          if (oldList) {
+          if (releaseList) {
             var history = (data && data.history) || [];
-            var html = '';
+            var html = releaseHtml(latest, true);
             for (var i = 0; i < history.length; i += 1) {
-              var item = history[i];
-              html +=
-                '<li><span class="ver">v' + item.version +
-                '</span><span class="date">' + item.date +
-                ' · <a href="' + REPO_RELEASES + '">APK di Releases</a></span></li>';
+              html += releaseHtml(history[i], false);
             }
-            oldList.innerHTML = html;
+            releaseList.innerHTML = html;
           }
         }
         window.__xyraBoot = true;
@@ -150,9 +145,9 @@
     );
   }
 
-  /* ---------- halaman changelog ---------- */
+  /* ---------- riwayat versi (di halaman download) ---------- */
 
-  function releaseHtml(item, isLatest) {
+  function releaseHtml(item, isOpen) {
     var notes = (item && item.notes) || [];
     var listHtml = '';
     for (var i = 0; i < notes.length; i += 1) {
@@ -160,45 +155,10 @@
     }
     if (!listHtml) listHtml = '<li>Perbaikan & pemeliharaan</li>';
     return (
-      '<article class="release' + (isLatest ? ' is-latest' : '') + '">' +
-      '<div class="release-head">' +
-      '<h3>v' + item.version + '</h3>' +
-      (isLatest ? '<span class="tag-latest">Terbaru</span>' : '') +
-      '<span class="release-date">' + (item.date || '') + '</span>' +
-      '</div><ul>' + listHtml + '</ul>' +
-      '</article>'
-    );
-  }
-
-  function initChangelog() {
-    var wrap = el('changelog-list');
-    if (!wrap) {
-      window.__xyraBoot = true;
-      return;
-    }
-
-    fetchJSON(
-      ROOT + 'data/releases.json',
-      function (data) {
-        var latest = data && data.latest;
-        var history = (data && data.history) || [];
-        var html = '';
-        if (latest) html += releaseHtml(latest, true);
-        for (var i = 0; i < history.length; i += 1) {
-          html += releaseHtml(history[i], false);
-        }
-        if (html) {
-          var fallback = el('changelog-static');
-          if (fallback) fallback.parentNode.removeChild(fallback);
-          wrap.innerHTML = html;
-        }
-        window.__xyraBoot = true;
-      },
-      function (error) {
-        window.__xyraBoot = true;
-        /* fallback statis sudah ada di HTML; cukup laporkan di #boot-error */
-        showFatal((error && error.message) || 'tidak diketahui');
-      }
+      '<details' + (isOpen ? ' open' : '') + '>' +
+      '<summary>v' + item.version + ' · ' + (item.date || '') + '</summary>' +
+      '<div class="answer"><ul>' + listHtml + '</ul></div>' +
+      '</details>'
     );
   }
 
@@ -287,8 +247,6 @@
 
   if (page === 'download') {
     initDownload();
-  } else if (page === 'changelog') {
-    initChangelog();
   } else if (page === 'cara-pakai') {
     initVideo();
   } else {

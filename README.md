@@ -9,15 +9,14 @@ salam singkat + branding, panduan berbasis video YouTube, dan download APK via G
 
 - **Home** — salam, 3 poin fitur, ringkasan 5 langkah, CTA download.
 - **Cara Pakai** — video (lite-embed). Penjelasan lengkap sengaja dipindah ke video; halaman cuma pintu masuknya + ringkasan langkah.
-- **Download** — APK versi terbaru, spesifikasi, SHA-256, cara install singkat.
+- **Download** — APK versi terbaru, spesifikasi, SHA-256, cara install singkat, dan riwayat versi (expandable, terbaru terbuka).
 - **FAQ** — troubleshooting teks (Play Protect, token, MIUI battery, dll).
-- **Changelog** — riwayat versi.
 
 ## Update isi
 
 | Yang mau diubah | File yang disentuh |
 |---|---|
-| Versi APK baru | Upload ke GitHub Releases, lalu edit `docs/data/releases.json` (fallback statis di `download/` & `changelog/` opsional) |
+| Versi APK baru | Upload ke GitHub Releases, lalu edit `docs/data/releases.json` (fallback statis di `download/` opsional) |
 | Link video YouTube | `docs/data/video.json` saja — HTML tidak perlu disentuh |
 | Warna/tema | `docs/assets/style.css` (jangan lupa bump `?v=` di semua halaman) |
 

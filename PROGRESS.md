@@ -97,3 +97,26 @@ docs/
   - Dirancang konsep In-Game Stream Overlay di `ServerStorage.Gz_Streamer._ROADMAP` (v3920) mencakup Alert Box, Goal Bar, Top Gifter, dan toggle di panel Settings.
   - Mitigasi gambar: direncanakan fallback icon generic (koin/bintang) agar streamer tidak perlu upload ratusan gambar gift satu per satu.
 - **2026-12-01** — Rilis app v1.0.7 (versionCode 8): release GitHub `v1.0.7` diunggah lebih dulu (HTTP 200, SHA-256 unduhan cocok dengan build), baru `releases.json` + fallback statis (download, changelog, hero home) dan fakta APK di `AGENTS.md` diperbarui. Isi rilis: pesan error koneksi lebih jelas, kartu pengingat baterai, cek update otomatis di app. Karena app kini membaca `releases.json` sendiri saat dibuka, urutan rilis (APK dulu, JSON kemudian) jadi wajib.
+
+## Catatan 2026-12-13 (rapiin tampilan)
+
+Sudah push dan live (website `90b36f7`, gift-db `dd37c66`):
+- Gaya pemilik: jangan terlihat "AI slop". Tanpa label kecil di atas judul, tanpa kartu bertumpuk, tile angka, atau glow. Pakai daftar polos (`.flow`).
+- Home: badge Android, "Kenapa app ini", catatan video, dan kotak "Siap dipakai?" dihapus.
+- Cara Pakai, Download, FAQ, Changelog diringkas. `style.css?v=13`.
+- "Layout Gift Generator" untuk judul halaman, tab, dan daftar alat di Home. Menu tetap "Layout Gift".
+
+Belum dikerjakan:
+- Katalog Gift (gift-db/docs/index.html): header masih panjang, ada label "DATABASE LIVE TIKTOK".
+- Layout Gift: usul pindah "Slot gift" ke atas panel (belum disetujui).
+- `docs/data/video.json` masih kosong.
+- Screenshot pemilik yang menunjukkan versi lama ternyata cache browser, sudah aman (dicek pemilik).
+
+## Catatan 2026-12-13 (gabung changelog ke Download)
+
+Belum di-commit/push saat ditulis. Keputusan pemilik:
+- Halaman Changelog digabung ke Download sebagai "Riwayat versi" (`#riwayat`): satu `<details>` per versi, versi terbaru terbuka, versi lama tertutup. Pakai markup dan gaya `.faq`.
+- `docs/changelog/` dihapus total, tanpa redirect. Link Changelog dihapus dari navbar dan footer semua halaman, termasuk gift-db (`index.html`, `layout.html`).
+- `app.js`: `initChangelog` dihapus, `releaseHtml` jadi pembuat `<details>`. Versi aset: `style.css?v=14`, `app.js?v=6`.
+- CSS mati dibuang: `.old-list`, `.release*`, `.tag-latest`, `.older`.
+- Push gift-db bareng atau sebelum website supaya link Changelog di sana tidak 404.

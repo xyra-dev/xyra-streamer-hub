@@ -31,14 +31,15 @@ Catatan untuk AI/agent berikutnya. Proyek induk app:
 - Semua path **relatif** dari lokasi file (`./` di root, `../` di subfolder).
 - Navigasi + footer **HTML statis** di tiap halaman — situs tetap jalan tanpa JS.
 - `docs/assets/app.js` = **classic script** (`defer`), tanpa `?.`/`??`/`replaceChildren`.
-  Router via `document.body.dataset.page` (`download` | `changelog` | `cara-pakai`).
+  Router via `document.body.dataset.page` (`download` | `cara-pakai`).
 - `docs/assets/reveal.js` = classic script yang sama aturannya; hanya dimuat di halaman yang
   punya `.cards` atau `.steps` (home, cara-pakai, download).
 - Semua akses elemen di-guard; `fetch` pakai `cache:'no-store'`; setiap halaman ber-JS
   punya inline watchdog 5 detik (`window.__xyraBoot`) + kotak `#boot-error` ber-`role="status"`.
 - Aset diberi `?v=` — bump angkanya setiap kali file aset berubah (cache Pages ±10 menit).
-  Status saat ini: `style.css?v=13`, `app.js?v=5`, `reveal.js?v=1`, `logo-*.png?v=1`.
-- `<details>` untuk FAQ (tanpa JS).
+  Status saat ini: `style.css?v=14`, `app.js?v=6`, `reveal.js?v=1`, `logo-*.png?v=1`.
+- `<details>` untuk FAQ (tanpa JS). Riwayat versi di halaman Download memakai markup dan gaya `.faq` yang sama
+  (`#release-list`, versi terbaru `open`); tidak ada halaman changelog terpisah (dihapus 13/12/2026, tanpa redirect).
 
 ## Aset, performa, dan animasi
 
@@ -68,7 +69,7 @@ Catatan untuk AI/agent berikutnya. Proyek induk app:
   mengalahkan `hidden` bawaan browser, dan tombol yang seharusnya mati ikut tampil saat JS off.
 - `:root { color-scheme: dark }` plus `<meta name="theme-color" content="#050508" />` di semua halaman.
 - Header sempit: satu baris. Di ≤ 600px teks merek disembunyikan secara visual lewat `.brand-name`
-  (tetap terbaca pembaca layar), di ≤ 980px menu dibuka lewat tombol ☰ (checkbox `#nav-toggle`, tanpa JS; 7 menu baru muat sebaris di atas 980px).
+  (tetap terbaca pembaca layar), di ≤ 980px menu dibuka lewat tombol ☰ (checkbox `#nav-toggle`, tanpa JS; 6 menu baru muat sebaris di atas 980px).
   Sebelumnya nav digeser horizontal, dan streamer bingung karena menu ujung tidak kelihatan
   (13/12/2026). Tombol ini HTML statis di tiap halaman ber-nav, jadi samakan kalau menambah halaman.
 
@@ -78,8 +79,8 @@ Catatan untuk AI/agent berikutnya. Proyek induk app:
 2. Edit `docs/data/releases.json`: pindahkan `latest` lama ke awal `history`, isi `latest` baru
    (version, versionCode, date, file, size, sizeText, sha256, minAndroid, arch, notes).
 3. Update fallback statis (teks default untuk pengunjung tanpa JS):
-   - `docs/download/index.html` — `#dl-*` + link `#dl-btn` + daftar versi lama.
-   - `docs/changelog/index.html` — blok `#changelog-static`.
+   - `docs/download/index.html` — `#dl-*` + link `#dl-btn` + daftar riwayat `#release-list`
+     (satu `<details>` per versi, versi terbaru diberi `open`).
    - `docs/index.html` — teks versi di `.hero-meta` (hero home, tidak diisi JS).
 4. Bump `?v=` di halaman yang HTML-nya berubah.
 5. Push, tunggu build (`gh api repos/xyra-dev/xyra-streamer-hub/pages/builds/latest --jq '{status,commit}'`).
@@ -108,15 +109,13 @@ Sejak app 1.0.7, app membaca `latest` dari `releases.json` otomatis tiap dibuka 
 ## Temuan terbuka (aksesibilitas)
 
 Sudah diperbaiki: `[hidden]`, `color-scheme`, target sentuh 44 px, header mobile 61 px,
-`role="status"` di `#boot-error`, `role="list"` di `.steps`/`.old-list`, `theme-color`,
+`role="status"` di `#boot-error`, `role="list"` di `.steps`, `theme-color`,
 `scroll-padding-top` untuk header sticky, `border` transparan di nav supaya pill aktif
 tidak menggeser tetangganya.
 
 Belum dikerjakan, sengaja ditunda:
 
 - Skip link ke konten utama.
-- `changelog`: heading `h3` langsung setelah `h1` (lompat `h2`), karena `releaseHtml` di
-  `app.js` memakai `h3`. Perbaikan menyentuh `app.js`.
 - FAQ masih memakai penanda teks `+`/`−` di `::after`, belum ikon SVG.
 - `h1` bergradien belum punya fallback `forced-colors`.
 
