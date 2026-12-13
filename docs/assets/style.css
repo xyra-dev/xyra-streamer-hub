@@ -925,7 +925,7 @@ h3 { font-size: 1.1rem; }
 }
 
 /* ---------- daftar alat (home) ---------- */
-.tool-list { margin-top: 14px; border-bottom: 1px solid var(--line); }
+.tool-list { margin-top: 14px; border-bottom: 1px solid var(--line); max-width: 720px; }
 .tool-list a { display: block; padding: 16px 0; border-top: 1px solid var(--line); color: var(--muted); }
 .tool-list a:hover { text-decoration: none; }
 .tool-list a:hover b { color: var(--accent-2); }
@@ -971,7 +971,7 @@ h3 { font-size: 1.1rem; }
 
 
 /* ---------- langkah di home: daftar polos ---------- */
-.flow { list-style: none; margin: 18px 0 0; padding: 0; max-width: 620px; counter-reset: flow; }
+.flow { list-style: none; margin: 18px 0 0; padding: 0; max-width: 720px; counter-reset: flow; }
 .flow li { counter-increment: flow; position: relative; padding: 0 0 20px 32px; color: var(--muted); }
 .flow li::before { content: counter(flow) "."; position: absolute; left: 0; top: 0; color: var(--accent-2); font-weight: 700; }
 .flow li > b { display: block; color: var(--text); }
@@ -983,7 +983,8 @@ h3 { font-size: 1.1rem; }
 .page-head p { font-size: 1rem; }
 .page-head + .section-tight { padding-top: 20px; }
 .flow + .flow-more { margin-top: 4px; }
-.video-shell { box-shadow: none; border-color: var(--line); }
+.flow-more { max-width: 720px; }
+.video-shell { box-shadow: none; border-color: var(--line); max-width: 720px; }
 .video-empty .big { display: none; }
 .download-card { background: none; border: 0; box-shadow: none; padding: 0; max-width: 720px; }
 .specs { grid-template-columns: 1fr; gap: 0; margin: 20px 0; }
