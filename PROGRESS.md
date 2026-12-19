@@ -1,7 +1,7 @@
 # Xyra Streamer Hub — Website (GitHub Pages)
 
 Catatan proyek website, dibuat 2026-11-26. Status: **LIVE** di https://xyra-dev.github.io/xyra-streamer-hub/ (rilis pertama).
-Proyek terkait: app Android `C:\Dev_Ex\Projek\Xyra Streamer Hub\docs\PROGRESS.md` (v1.0.7).
+Proyek terkait: app Android `C:\Dev_Ex\Projek\Xyra Streamer Hub\docs\PROGRESS.md` (v1.0.8).
 Situs lain: `C:\Dev_Ex\Projek\Xyra Streamer Hub\gift-db` (pola statis yang ditiru).
 
 ---
@@ -97,6 +97,7 @@ docs/
   - Dirancang konsep In-Game Stream Overlay di `ServerStorage.Gz_Streamer._ROADMAP` (v3920) mencakup Alert Box, Goal Bar, Top Gifter, dan toggle di panel Settings.
   - Mitigasi gambar: direncanakan fallback icon generic (koin/bintang) agar streamer tidak perlu upload ratusan gambar gift satu per satu.
 - **2026-12-01** — Rilis app v1.0.7 (versionCode 8): release GitHub `v1.0.7` diunggah lebih dulu (HTTP 200, SHA-256 unduhan cocok dengan build), baru `releases.json` + fallback statis (download, changelog, hero home) dan fakta APK di `AGENTS.md` diperbarui. Isi rilis: pesan error koneksi lebih jelas, kartu pengingat baterai, cek update otomatis di app. Karena app kini membaca `releases.json` sendiri saat dibuka, urutan rilis (APK dulu, JSON kemudian) jadi wajib.
+- **2026-12-19** - Website diperbarui ke app v1.0.8 (versionCode 9, 30.326.323 B, SHA-256 `89700792...C94A04E`): `releases.json` (1.0.7 pindah ke `history`) dan fallback statis `download/index.html` (pill versi, tanggal, link tombol, SHA-256, nama file di langkah install, riwayat versi). Pemicu: tombol Download 404, karena Release GitHub terbaru sudah `v1.0.8` sedangkan website masih menunjuk `XyraStreamerHub-1.0.7.apk` lewat `releases/latest/download/`. Pelajaran: begitu `gh release create` selesai, langsung kerjakan langkah 2 dan 3 Alur rilis di `AGENTS.md` di hari yang sama; jangan biarkan Release `latest` lebih baru daripada `releases.json`.
 
 ## Catatan 2026-12-13 (rapiin tampilan)
 

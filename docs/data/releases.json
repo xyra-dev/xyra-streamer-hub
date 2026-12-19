@@ -1,21 +1,31 @@
 {
   "latest": {
-    "version": "1.0.7",
-    "versionCode": 8,
-    "date": "1 Des 2026",
-    "file": "XyraStreamerHub-1.0.7.apk",
-    "size": 30324347,
+    "version": "1.0.8",
+    "versionCode": 9,
+    "date": "16 Des 2026",
+    "file": "XyraStreamerHub-1.0.8.apk",
+    "size": 30326323,
     "sizeText": "30,3 MB",
-    "sha256": "095285FFBBB5400F7796F096B805DD811CD50B7FEB83F679D6A2E44D92A9A8E6",
+    "sha256": "897007922772F5C07516571BA6A69476110A2CD5807CCD71268F68490C94A04E",
     "minAndroid": "Android 10 (API 29)",
     "arch": "arm64-v8a",
     "notes": [
-      "Pesan error koneksi lebih jelas: akun yang belum live tampil sebagai Not live, lengkap dengan langkah berikutnya",
-      "Pengingat baterai di layar Connection dengan tombol langsung ke setelan baterai (bisa disembunyikan)",
-      "Cek update otomatis saat app dibuka: titik penanda di menu dan item Update available di side drawer"
+      "Riwayat sesi tidak hilang lagi: sesi tersimpan juga saat live diakhiri dari TikTok atau koneksi menyerah",
+      "Debug log lebih jelas: error singkat dengan kode asli di kurung, ada timestamp, dan baris gift tidak ikut",
+      "Pesan server tidak terjangkau kini tampil sebagai Server offline"
     ]
   },
   "history": [
+    {
+      "version": "1.0.7",
+      "versionCode": 8,
+      "date": "1 Des 2026",
+      "notes": [
+        "Pesan error koneksi lebih jelas: akun yang belum live tampil sebagai Not live, lengkap dengan langkah berikutnya",
+        "Pengingat baterai di layar Connection dengan tombol langsung ke setelan baterai (bisa disembunyikan)",
+        "Cek update otomatis saat app dibuka: titik penanda di menu dan item Update available di side drawer"
+      ]
+    },
     {
       "version": "1.0.6",
       "versionCode": 7,

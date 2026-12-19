@@ -81,13 +81,15 @@ Catatan untuk AI/agent berikutnya. Proyek induk app:
 3. Update fallback statis (teks default untuk pengunjung tanpa JS):
    - `docs/download/index.html` — `#dl-*` + link `#dl-btn` + daftar riwayat `#release-list`
      (satu `<details>` per versi, versi terbaru diberi `open`).
-   - `docs/index.html` — teks versi di `.hero-meta` (hero home, tidak diisi JS).
+   - `docs/index.html`: hero home saat ini tidak memuat nomor versi (hanya "~30 MB Ringan"), jadi tidak perlu diubah. Cek ulang dengan `Select-String '1\.0\.' docs\index.html` sebelum push.
 4. Bump `?v=` di halaman yang HTML-nya berubah.
 5. Push, tunggu build (`gh api repos/xyra-dev/xyra-streamer-hub/pages/builds/latest --jq '{status,commit}'`).
 
 Menghitung SHA-256: `Get-FileHash <apk> -Algorithm SHA256`.
 
 Sejak app 1.0.7, app membaca `latest` dari `releases.json` otomatis tiap dibuka dan menampilkan penanda "Update available". Jadi **jangan push `releases.json` sebelum APK di GitHub Release bisa diunduh** (cek `curl -sIL <url-apk>` = HTTP 200 dan SHA-256 unduhan cocok). Kalau terbalik, streamer melihat update tapi link downloadnya 404.
+
+Sebaliknya juga berlaku: `releases/latest/download/<file>` selalu mengarah ke Release **terbaru**. Kalau Release baru sudah terbit tapi `releases.json` dan fallback `docs/download/index.html` masih menyebut nama file versi lama, tombol Download 404 (terjadi 2026-12-19 pada v1.0.8). Kerjakan langkah 2 dan 3 di hari yang sama dengan langkah 1.
 
 ## Video
 
@@ -97,12 +99,12 @@ Sejak app 1.0.7, app membaca `latest` dari `releases.json` otomatis tiap dibuka 
 - Embed: thumbnail `i.ytimg.com/vi/<id>/hqdefault.jpg` + tombol play; iframe
   `youtube-nocookie` baru dibuat setelah klik (ringan, tanpa cookie YouTube sebelum klik).
 
-## Fakta APK terakhir (v1.0.7)
+## Fakta APK terakhir (v1.0.8)
 
-- Package `com.xyra.streamerhub`, versionCode 8, minSdk 29 (Android 10+), arm64-v8a only.
-- Ukuran 30.324.347 B (30,3 MB); SHA-256
-  `095285FFBBB5400F7796F096B805DD811CD50B7FEB83F679D6A2E44D92A9A8E6`.
-- 1.0.0 non-minify (45,9 MB) · 1.0.1 minify pertama (29,6 MB) · 1.0.2 (29,6 MB) · 1.0.3 (30,2 MB) · 1.0.4 (30,3 MB) · 1.0.5 (30,3 MB) · 1.0.6 (30,3 MB, 29 Nov 2026) · 1.0.7 (30,3 MB, 1 Des 2026).
+- Package `com.xyra.streamerhub`, versionCode 9, minSdk 29 (Android 10+), arm64-v8a only.
+- Ukuran 30.326.323 B (30,3 MB); SHA-256
+  `897007922772F5C07516571BA6A69476110A2CD5807CCD71268F68490C94A04E`.
+- 1.0.0 non-minify (45,9 MB) · 1.0.1 minify pertama (29,6 MB) · 1.0.2 (29,6 MB) · 1.0.3 (30,2 MB) · 1.0.4 (30,3 MB) · 1.0.5 (30,3 MB) · 1.0.6 (30,3 MB, 29 Nov 2026) · 1.0.7 (30,3 MB, 1 Des 2026) · 1.0.8 (30,3 MB, 16 Des 2026).
 - `docs/data/games.json` (katalog game) dibuat otomatis oleh `tools/sync-catalog.mjs` — jangan diedit manual; hanya `id`, `name`, `developer`, `thumbnailUrl` (tanpa `description`).
 - APK **tidak pernah** disimpan di repo — selalu via GitHub Releases (repo publik → asset bisa diunduh).
 
